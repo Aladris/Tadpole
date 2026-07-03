@@ -1,0 +1,6 @@
+# Local Claude Code / preview config — not needed for the published site
+.claude/
+
+# OS junk
+Thumbs.db
+.DS_Store
