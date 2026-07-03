@@ -167,6 +167,33 @@
     #colorSvg{border:none}
   }
 
+  /* ---- Games ---- */
+  .game-tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:16px}
+  .game-tabs button{font:inherit;font-weight:bold;cursor:pointer;border:2px solid var(--pond);background:#fff;
+    color:var(--pond-dark);border-radius:20px;padding:8px 16px;font-size:1rem;transition:.2s}
+  .game-tabs button.active{background:var(--pond);color:#fff;transform:scale(1.05)}
+  .game-panel{display:flex;flex-direction:column;align-items:center;text-align:center}
+  .game-hud{font-weight:bold;color:var(--pond-dark);font-size:1.1rem;margin-bottom:10px;
+    background:var(--sky);padding:6px 16px;border-radius:20px}
+  .game-hud span{color:var(--pink)}
+  #feastCanvas{background:#bfe3dd;border:5px solid #52b788;border-radius:16px;max-width:100%;height:auto;touch-action:none}
+  .game-msg{min-height:26px;font-weight:bold;margin:10px 0;color:var(--leaf-dark);font-size:1.05rem}
+  .dpad{display:grid;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(3,56px);gap:6px;margin-top:12px}
+  .dpad button{font-size:1.4rem;border:none;border-radius:14px;background:var(--sun);color:#5c3d00;
+    font-weight:bold;cursor:pointer;transition:transform .1s}
+  .dpad button:active{transform:scale(.9);background:#ffe08a}
+  .dpad .up{grid-column:2;grid-row:1}.dpad .left{grid-column:1;grid-row:2}
+  .dpad .right{grid-column:3;grid-row:2}.dpad .down{grid-column:2;grid-row:3}
+  .dpad .mid{grid-column:2;grid-row:2;display:flex;align-items:center;justify-content:center;font-size:1.6rem;background:none}
+  #zapArea{position:relative;width:100%;max-width:540px;height:360px;background:linear-gradient(180deg,#caf0f8,#90e0c8 70%,#52b788);
+    border:5px solid #52b788;border-radius:18px;overflow:hidden;cursor:crosshair;touch-action:manipulation}
+  #zapArea .bug{position:absolute;font-size:2.1rem;cursor:pointer;user-select:none;line-height:1;
+    transform:translate(-50%,-50%);animation:bugpop .18s}
+  @keyframes bugpop{from{transform:translate(-50%,-50%) scale(0)}to{transform:translate(-50%,-50%) scale(1)}}
+  .floatscore{position:absolute;font-weight:bold;font-size:1.2rem;pointer-events:none;transform:translate(-50%,-50%);animation:floatup .8s forwards}
+  @keyframes floatup{to{transform:translate(-50%,-140%);opacity:0}}
+  .game-help{max-width:460px;font-size:.9rem;color:#5c6b66;margin-top:12px}
+
   footer{text-align:center;color:#0b3d2e;padding:20px;font-size:.85rem;position:relative;z-index:2}
   .froggy{display:inline-block;animation:hop 1.6s ease-in-out infinite}
   @keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
@@ -198,6 +225,7 @@
   <button data-go="pond">🏞️ Build a Pond</button>
   <button data-go="facts">🤯 Wow Facts</button>
   <button data-go="quiz">🎮 Quiz Game</button>
+  <button data-go="games">🕹️ Frog Games</button>
   <button data-go="color">🎨 Coloring Page</button>
 </nav>
 
@@ -369,6 +397,41 @@
       <div class="big-score" id="finalScore"></div>
       <p class="q-question" id="scoreMsg"></p>
       <div class="cycle-controls"><button onclick="startQuiz()">🔁 Play Again</button></div>
+    </div>
+  </section>
+
+  <!-- ============ GAMES ============ -->
+  <section id="games">
+    <h2>🕹️ Frog Games</h2>
+    <p class="sub">Two mini-games to play! Help a hungry frog fill its belly. 🐸</p>
+    <div class="game-tabs">
+      <button class="active" data-game="feast">🐍 Frog Feast</button>
+      <button data-game="zap">👅 Tongue Zap</button>
+    </div>
+
+    <!-- Frog Feast: snake-style -->
+    <div class="game-panel" id="panel-feast">
+      <div class="game-hud">🪰 Score: <span id="feastScore">0</span> &nbsp;•&nbsp; 🏆 Best: <span id="feastBest">0</span> &nbsp;•&nbsp; 📏 Length: <span id="feastLen">1</span></div>
+      <canvas id="feastCanvas" width="420" height="420"></canvas>
+      <div class="game-msg" id="feastMsg">Press Start, then use arrow keys or the buttons!</div>
+      <div class="cycle-controls"><button id="feastStart">▶️ Start Game</button></div>
+      <div class="dpad">
+        <button class="up"    aria-label="up">⬆️</button>
+        <button class="left"  aria-label="left">⬅️</button>
+        <div class="mid">🐸</div>
+        <button class="right" aria-label="right">➡️</button>
+        <button class="down"  aria-label="down">⬇️</button>
+      </div>
+      <p class="game-help">🐸 Steer the frog to gobble up <b>flies 🪰</b>. Each fly makes your frog longer and adds a point! The pond edges are magic portals — go off one side and you pop out the other. But watch out: <b>snakes 🐍</b> appear as you grow, and snakes love to eat frogs. Don't bump into a snake or into your own body!</p>
+    </div>
+
+    <!-- Tongue Zap: reflex clicker -->
+    <div class="game-panel" id="panel-zap" hidden>
+      <div class="game-hud">👅 Score: <span id="zapScore">0</span> &nbsp;•&nbsp; 🏆 Best: <span id="zapBest">0</span> &nbsp;•&nbsp; ⏱️ Time: <span id="zapTime">30</span>s</div>
+      <div id="zapArea"></div>
+      <div class="game-msg" id="zapMsg">Tap the bugs before they escape!</div>
+      <div class="cycle-controls"><button id="zapStart">▶️ Start Game</button></div>
+      <p class="game-help">👅 <i>Zap!</i> Tap the tasty bugs to catch them with the frog's sticky tongue: <b>🪰 fly</b>, <b>🦟 mosquito</b>, and <b>🦗 cricket</b> are +1 each, and a rare <b>🦋 butterfly</b> is worth +3! But <b>DON'T</b> tap a <b>🐝 bee</b> — its sting costs you 2 points. How many can you catch in 30 seconds?</p>
     </div>
   </section>
 
@@ -834,6 +897,183 @@ document.querySelectorAll('#colorSvg .region').forEach(r=>{
 document.getElementById('clearColor').onclick=()=>{
   document.querySelectorAll('#colorSvg .region').forEach(r=>r.setAttribute('fill','#ffffff'));
 };
+
+/* ============ GAMES: tab switching ============ */
+document.querySelectorAll('.game-tabs button').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    document.querySelectorAll('.game-tabs button').forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');
+    const g=tab.dataset.game;
+    document.getElementById('panel-feast').hidden = g!=='feast';
+    document.getElementById('panel-zap').hidden   = g!=='zap';
+    feastStop(); zapStop();
+  });
+});
+
+/* ============ GAME 1: FROG FEAST (snake-style) ============ */
+(function(){
+  const canvas=document.getElementById('feastCanvas');
+  const ctx=canvas.getContext('2d');
+  const COLS=21, CELL=canvas.width/COLS;   // 420/21 = 20
+  let snake, dir, pendingDir, food, snakes, score, running, timer, speed;
+  const bestKey='frogFeastBest';
+  const scoreEl=document.getElementById('feastScore');
+  const bestEl=document.getElementById('feastBest');
+  const lenEl=document.getElementById('feastLen');
+  const msgEl=document.getElementById('feastMsg');
+  bestEl.textContent=localStorage.getItem(bestKey)||0;
+
+  function emptyCell(){
+    let c, tries=0;
+    do{ c={x:(Math.random()*COLS)|0, y:(Math.random()*COLS)|0}; tries++; }
+    while(tries<200 && (snake.some(s=>s.x===c.x&&s.y===c.y)||snakes.some(s=>s.x===c.x&&s.y===c.y)));
+    return c;
+  }
+  function reset(){
+    snake=[{x:10,y:10},{x:9,y:10},{x:8,y:10}];
+    dir={x:1,y:0}; pendingDir={x:1,y:0};
+    snakes=[]; score=0; speed=170;
+    food=emptyCell();
+    scoreEl.textContent=0; lenEl.textContent=snake.length;
+    draw();
+  }
+  function draw(){
+    ctx.fillStyle='#bfe3dd'; ctx.fillRect(0,0,canvas.width,canvas.height);
+    // subtle grid
+    ctx.strokeStyle='rgba(82,183,136,.18)';
+    for(let i=1;i<COLS;i++){ctx.beginPath();ctx.moveTo(i*CELL,0);ctx.lineTo(i*CELL,canvas.height);ctx.stroke();ctx.beginPath();ctx.moveTo(0,i*CELL);ctx.lineTo(canvas.width,i*CELL);ctx.stroke();}
+    ctx.font=(CELL*0.9)+'px serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+    // hazards
+    snakes.forEach(s=>ctx.fillText('🐍',s.x*CELL+CELL/2,s.y*CELL+CELL/2));
+    // food
+    ctx.fillText('🪰',food.x*CELL+CELL/2,food.y*CELL+CELL/2);
+    // body
+    for(let i=snake.length-1;i>=1;i--){
+      const s=snake[i];
+      ctx.fillStyle=i%2? '#40916c':'#52b788';
+      ctx.beginPath();
+      ctx.arc(s.x*CELL+CELL/2,s.y*CELL+CELL/2,CELL*0.44,0,7);
+      ctx.fill();
+    }
+    // head
+    ctx.fillText('🐸',snake[0].x*CELL+CELL/2,snake[0].y*CELL+CELL/2+1);
+  }
+  function tick(){
+    dir=pendingDir;
+    const head={x:(snake[0].x+dir.x+COLS)%COLS, y:(snake[0].y+dir.y+COLS)%COLS};
+    // collisions
+    if(snake.some(s=>s.x===head.x&&s.y===head.y) || snakes.some(s=>s.x===head.x&&s.y===head.y)){
+      return gameOver();
+    }
+    snake.unshift(head);
+    if(head.x===food.x&&head.y===food.y){
+      score++; scoreEl.textContent=score;
+      if(speed>75) speed-=4;
+      food=emptyCell();
+      if(score%3===0) snakes.push(emptyCell());   // a snake appears every 3 flies
+      clearInterval(timer); timer=setInterval(tick,speed);
+    }else{
+      snake.pop();
+    }
+    lenEl.textContent=snake.length;
+    draw();
+  }
+  function gameOver(){
+    running=false; clearInterval(timer);
+    const best=Math.max(score, +(localStorage.getItem(bestKey)||0));
+    localStorage.setItem(bestKey,best); bestEl.textContent=best;
+    msgEl.innerHTML='💀 A snake got your frog! You ate <b>'+score+'</b> flies. Press Start to try again!';
+  }
+  window.feastStop=function(){running=false; if(timer)clearInterval(timer);};
+  function start(){
+    reset(); running=true;
+    msgEl.textContent='Go! 🐸 Eat the flies!';
+    clearInterval(timer); timer=setInterval(tick,speed);
+  }
+  function setDir(x,y){
+    if(!running)return;
+    if(x===-dir.x&&y===-dir.y)return;   // no instant reverse
+    pendingDir={x,y};
+  }
+  document.getElementById('feastStart').onclick=start;
+  document.querySelector('.dpad .up').onclick   =()=>setDir(0,-1);
+  document.querySelector('.dpad .down').onclick =()=>setDir(0,1);
+  document.querySelector('.dpad .left').onclick =()=>setDir(-1,0);
+  document.querySelector('.dpad .right').onclick=()=>setDir(1,0);
+  document.addEventListener('keydown',e=>{
+    const k=e.key;
+    const map={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],
+      w:[0,-1],s:[0,1],a:[-1,0],d:[1,0],W:[0,-1],S:[0,1],A:[-1,0],D:[1,0]};
+    if(map[k] && running){ e.preventDefault(); setDir(map[k][0],map[k][1]); }
+  });
+  // swipe support
+  let tsx,tsy;
+  canvas.addEventListener('touchstart',e=>{tsx=e.touches[0].clientX;tsy=e.touches[0].clientY;},{passive:true});
+  canvas.addEventListener('touchend',e=>{
+    if(tsx==null)return;
+    const dx=e.changedTouches[0].clientX-tsx, dy=e.changedTouches[0].clientY-tsy;
+    if(Math.abs(dx)>Math.abs(dy)) setDir(dx>0?1:-1,0); else setDir(0,dy>0?1:-1);
+    tsx=null;
+  });
+  reset();
+})();
+
+/* ============ GAME 2: TONGUE ZAP (reflex) ============ */
+(function(){
+  const area=document.getElementById('zapArea');
+  const scoreEl=document.getElementById('zapScore');
+  const bestEl=document.getElementById('zapBest');
+  const timeEl=document.getElementById('zapTime');
+  const msgEl=document.getElementById('zapMsg');
+  const bestKey='tongueZapBest';
+  bestEl.textContent=localStorage.getItem(bestKey)||0;
+  let score,timeLeft,running,spawnT,clockT;
+  const goodBugs=[['🪰',1],['🦟',1],['🦗',1],['🦋',3]];
+  function floatScore(x,y,txt,color){
+    const f=document.createElement('div');
+    f.className='floatscore'; f.textContent=txt; f.style.color=color;
+    f.style.left=x+'px'; f.style.top=y+'px';
+    area.appendChild(f); setTimeout(()=>f.remove(),800);
+  }
+  function spawn(){
+    const isBee=Math.random()<0.22;
+    const bug=document.createElement('div');
+    bug.className='bug';
+    const x=20+Math.random()*(area.clientWidth-40);
+    const y=20+Math.random()*(area.clientHeight-40);
+    bug.style.left=x+'px'; bug.style.top=y+'px';
+    let val;
+    if(isBee){ bug.textContent='🐝'; val=-2; }
+    else { const g=goodBugs[(Math.random()*goodBugs.length)|0]; bug.textContent=g[0]; val=g[1]; }
+    const life=setTimeout(()=>bug.remove(),1500);
+    bug.addEventListener('click',()=>{
+      if(!running)return;
+      clearTimeout(life); bug.remove();
+      score+=val; if(score<0)score=0; scoreEl.textContent=score;
+      floatScore(x,y,(val>0?'+':'')+val, val>0?'#2d6a4f':'#c92a2a');
+    });
+    area.appendChild(bug);
+  }
+  window.zapStop=function(){running=false; if(spawnT)clearInterval(spawnT); if(clockT)clearInterval(clockT); area.innerHTML='';};
+  function start(){
+    zapStop();
+    score=0; timeLeft=30; running=true;
+    scoreEl.textContent=0; timeEl.textContent=30;
+    msgEl.textContent='Zap! Zap! Zap! 👅';
+    spawnT=setInterval(spawn,650);
+    clockT=setInterval(()=>{
+      timeLeft--; timeEl.textContent=timeLeft;
+      if(timeLeft<=0){
+        running=false; clearInterval(spawnT); clearInterval(clockT); area.innerHTML='';
+        const best=Math.max(score,+(localStorage.getItem(bestKey)||0));
+        localStorage.setItem(bestKey,best); bestEl.textContent=best;
+        let m = score>=25?'🏆 Amazing tongue skills!':score>=15?'🌟 Great catching!':'🐸 Good try — play again!';
+        msgEl.innerHTML='⏰ Time! You caught <b>'+score+'</b> points. '+m;
+      }
+    },1000);
+  }
+  document.getElementById('zapStart').onclick=start;
+})();
 </script>
 </body>
 </html>
